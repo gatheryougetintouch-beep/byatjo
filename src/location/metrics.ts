@@ -1,4 +1,4 @@
-import { monitorEventLoopDelay, type IntervalHistogram } from 'perf_hooks';
+import { monitorEventLoopDelay } from 'perf_hooks';
 import { LatencyReservoir } from './bounded';
 
 /**
@@ -45,7 +45,7 @@ export class LocationMetrics {
   readonly ingestLatencyMs = new LatencyReservoir(50_000);
   readonly searchLatencyMs = new LatencyReservoir(10_000);
   private readonly startedAt = Date.now();
-  private loop: IntervalHistogram | null = null;
+  private loop: ReturnType<typeof monitorEventLoopDelay> | null = null;
 
   startEventLoopMonitor(resolutionMs = 10): void {
     if (this.loop) return;
