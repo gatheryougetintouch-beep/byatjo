@@ -1,6 +1,8 @@
 import { monitorEventLoopDelay } from 'perf_hooks';
 import { LatencyReservoir } from './bounded';
 
+type IntervalHistogram = ReturnType<typeof monitorEventLoopDelay>;
+
 /**
  * In-process metrics for the location pipeline (no external dependency).
  * Exposed by GET /api/location/metrics when METRICS_TOKEN is set, and read
